@@ -1,0 +1,10 @@
+{
+  "name": "cinderfi",
+  "version": "0.1.0",
+  "description": "Retirement planning + budgeting for Canada and the US: real federal/provincial/state tax math, CPP/OAS/Social Security modeling, withdrawal & conversion optimization, Monte Carlo, and the cinder score — via cinder.fi's MCP server.",
+  "author": { "name": "cinder.fi", "email": "hello@cinder.fi", "url": "https://cinder.fi" },
+  "homepage": "https://cinder.fi/mcp",
+  "repository": "https://github.com/cinderfi/cinderfi-mcp",
+  "license": "MIT",
+  "keywords": ["retirement", "finance", "tax", "canada", "usa", "mcp", "budgeting", "fire", "cpp", "social-security"]
+}

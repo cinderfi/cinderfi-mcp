@@ -1,0 +1,20 @@
+{
+  "name": "cinderfi",
+  "owner": {
+    "name": "cinder.fi",
+    "email": "hello@cinder.fi",
+    "url": "https://cinder.fi"
+  },
+  "metadata": {
+    "description": "Retirement planning and budgeting tools for Canada and the US, callable from Claude Code.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "cinderfi",
+      "source": "./plugins/cinderfi",
+      "description": "cinder.fi's 19 calculation engines — retirement projections, the cinder score, CPP/OAS/GIS and Social Security timing, withdrawal-order and Roth-conversion/RRSP-meltdown optimization, Monte Carlo, and CA+US tax math — over MCP.",
+      "keywords": ["retirement", "finance", "tax", "canada", "usa", "mcp", "budgeting", "fire"]
+    }
+  ]
+}
