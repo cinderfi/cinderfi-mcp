@@ -1,8 +1,8 @@
-# Cinderfi MCP — Agent Skills
+# cinder.fi MCP
 
-Tax-aware retirement planning for Canada and the US, available as an [Agent Skills](https://agentskills.io) skill and [Model Context Protocol](https://modelcontextprotocol.io/) server.
+Tax-aware retirement planning for Canada and the US, available as a [Claude Code plugin](#claude-code-plugin), an [Agent Skills](https://agentskills.io) skill, and a [Model Context Protocol](https://modelcontextprotocol.io/) server.
 
-Compatible with Claude Code, OpenClaw, Cursor, VS Code Copilot, OpenAI Codex, Gemini CLI, Goose, and any other [Agent Skills-compatible](https://agentskills.io/clients) agent.
+Compatible with Claude Code, Cursor, VS Code Copilot, OpenAI Codex, Gemini CLI, Goose, and any other MCP- or [Agent Skills-compatible](https://agentskills.io/clients) agent.
 
 ## What it does
 
@@ -19,10 +19,30 @@ Compatible with Claude Code, OpenClaw, Cursor, VS Code Copilot, OpenAI Codex, Ge
 - Scenario comparison
 - Personalized retirement insights
 
-## Get started
+## Claude Code plugin
 
-1. Get a free API key at **[cinderfi.com/mcp](https://cinderfi.com/mcp)**
-2. Connect your agent to `https://mcp.cinderfi.com/mcp`
+The fastest path in Claude Code — installs the MCP server plus a
+retirement-planning skill that sequences the tools:
+
+```
+/plugin marketplace add cinderfi/cinderfi-mcp
+/plugin install cinderfi@cinderfi
+```
+
+Then set your key so the server authenticates:
+
+```
+export CINDERFI_MCP_KEY=your_api_key   # from https://cinder.fi/mcp
+```
+
+Agents that support the [auth.md](https://cinder.fi/auth.md) protocol can also
+register for their own credential through a user-approved claim ceremony — no
+pasted key required.
+
+## Get started (any client)
+
+1. Get a free API key at **[cinder.fi/mcp](https://cinder.fi/mcp)**
+2. Connect your agent to `https://mcp.cinder.fi/mcp`
 
 ### Claude Desktop
 
@@ -31,7 +51,7 @@ Compatible with Claude Code, OpenClaw, Cursor, VS Code Copilot, OpenAI Codex, Ge
   "mcpServers": {
     "cinderfi": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.cinderfi.com/mcp"],
+      "args": ["-y", "mcp-remote", "https://mcp.cinder.fi/mcp"],
       "env": {
         "AUTHORIZATION": "Bearer YOUR_API_KEY"
       }
@@ -40,33 +60,10 @@ Compatible with Claude Code, OpenClaw, Cursor, VS Code Copilot, OpenAI Codex, Ge
 }
 ```
 
-### OpenClaw
-
-```json
-{
-  "mcp": {
-    "servers": {
-      "cinderfi": {
-        "url": "https://mcp.cinderfi.com/mcp",
-        "headers": {
-          "Authorization": "Bearer YOUR_API_KEY"
-        }
-      }
-    }
-  }
-}
-```
-
-Or via CLI:
-
-```bash
-openclaw mcp set cinderfi '{"url":"https://mcp.cinderfi.com/mcp","headers":{"Authorization":"Bearer YOUR_API_KEY"}}'
-```
-
 ### Any MCP-compatible client
 
-- **Endpoint:** `https://mcp.cinderfi.com/mcp`
-- **Auth:** `Authorization: Bearer YOUR_API_KEY`
+- **Endpoint:** `https://mcp.cinder.fi/mcp`
+- **Auth:** `Authorization: Bearer YOUR_API_KEY` (or the [auth.md](https://cinder.fi/auth.md) registration flow)
 - **Transports:** Streamable HTTP, SSE
 
 ## Pricing
@@ -81,4 +78,4 @@ openclaw mcp set cinderfi '{"url":"https://mcp.cinderfi.com/mcp","headers":{"Aut
 | Backtest | — | ✅ |
 | Scenario comparison | — | ✅ |
 
-→ [Get API key](https://cinderfi.com/mcp) · [Pricing](https://cinderfi.com/pricing) · [Interactive planner](https://cinderfi.com)
+→ [Get API key](https://cinder.fi/mcp) · [Pricing](https://cinder.fi/pricing) · [Interactive planner](https://cinder.fi)

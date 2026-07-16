@@ -9,19 +9,18 @@ description: >
 metadata:
   author: Cinderfi
   version: 1.0.0
-  endpoint: https://mcp.cinderfi.com/mcp
-  get_api_key: https://cinderfi.com/mcp
-  pricing: https://cinderfi.com/pricing
-  interactive_planner_ca: https://cinderfi.ca
-  interactive_planner_us: https://cinderfi.com
+  endpoint: https://mcp.cinder.fi/mcp
+  get_api_key: https://cinder.fi/mcp
+  pricing: https://cinder.fi/pricing
+  interactive_planner: https://cinder.fi
 ---
 
 # Cinderfi — Retirement Planning Tools
 
 Tax-aware retirement planning for Canada and the US. 19 tools covering projections, government benefits, tax calculations, simulators, and optimization.
 
-**MCP server:** `https://mcp.cinderfi.com/mcp`  
-**Auth:** `Authorization: Bearer <api-key>` — get a key at https://cinderfi.com/mcp  
+**MCP server:** `https://mcp.cinder.fi/mcp`  
+**Auth:** `Authorization: Bearer <api-key>` — get a key at https://cinder.fi/mcp  
 **Free tier:** 5 calls/day. **Pro:** unlimited + couples + Monte Carlo + optimizer.
 
 ---
