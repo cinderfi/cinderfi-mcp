@@ -5,7 +5,7 @@ description: >
   Triggers: retirement projections, RRSP/TFSA/IRA/401k questions, CPP or Social Security timing, GIS eligibility,
   RRSP meltdown or Roth conversion strategy, Monte Carlo simulation, withdrawal order optimization, inheritance
   or windfall allocation, purchase impact on retirement, what-if scenario comparison, or retirement readiness scoring.
-  Covers both single and couples plans (couples requires Pro). Supports all Canadian provinces and US states.
+  Covers both single and couples plans (both included free), saved plan/budget/transaction reads, and opt-in undoable writes (Pro). Supports all Canadian provinces and US states.
 metadata:
   author: Cinderfi
   version: 1.0.0
@@ -17,11 +17,11 @@ metadata:
 
 # Cinderfi — Retirement Planning Tools
 
-Tax-aware retirement planning for Canada and the US. 19 tools covering projections, government benefits, tax calculations, simulators, and optimization.
+Tax-aware retirement and budget planning for Canada and the US. 111+ tools covering stateless calculators, saved plan/budget/transaction reads, opt-in undoable writes, government benefits, tax calculations, simulators, and optimization.
 
 **MCP server:** `https://mcp.cinder.fi/mcp`  
 **Auth:** `Authorization: Bearer <api-key>` — get a key at https://cinder.fi/mcp  
-**Free tier:** 5 calls/day. **Pro:** unlimited + couples + Monte Carlo + optimizer.
+**Free tier:** 5 calls/day (singles, couples, and saved plan/budget reads). **Pro:** 500 calls/day + Monte Carlo + optimizer + backtest + scenario comparison + opt-in undoable writes.
 
 ---
 
@@ -74,7 +74,7 @@ Use `run_monte_carlo` (Pro) — probabilistic success rate with percentile outco
 Use `optimize_withdrawal_order` (Pro) — tests CPP/SS timing × meltdown × withdrawal order combinations.
 
 ### "Would my plan have survived the 2008 crash / Great Depression?"
-Use `run_backtest` (Pro) — tests against every historical market window since 1871 (Shiller data).
+Use `run_backtest` (Pro) — tests against every historical market window since 1928.
 
 ### "Should we split pension income?" (Canada couples)
 Use `optimize_pension_split` (Pro) — sweeps 0–50% split to find the tax-minimizing combination.
@@ -113,7 +113,7 @@ All projection tools share a common input schema. Minimum required:
 }
 ```
 
-For US, use `region` = state code (e.g. `"TX"`) and `person1.ira` instead of `rrsp`, `person1.rothIra` instead of `tfsa`.
+For US, use `region` = state code (e.g. `"TX"`), putting Traditional IRA/401k in `person1.rrsp` and Roth IRA/401k in `person1.tfsa`.
 
 If the user doesn't have all fields, use `map_financial_data` first — it fills in sensible defaults and estimates missing values from income.
 
@@ -123,5 +123,5 @@ If the user doesn't have all fields, use `map_financial_data` first — it fills
 
 - All monetary values are in local currency (CAD for Canada, USD for US)
 - Country strategy is automatic — tax brackets, benefit rules, and account types adapt to `country` + `region`
-- `hasPartner: true` enables couples mode (Pro only)
+- `hasPartner: true` enables couples mode (available on both Free and Pro)
 - Tool responses include a `_cinderfi` footer with the interactive planner URL for users who want to explore visually

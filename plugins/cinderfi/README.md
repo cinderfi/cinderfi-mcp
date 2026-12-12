@@ -1,9 +1,10 @@
 # cinder.fi for Claude Code
 
-Call cinder.fi's 19 retirement + budgeting calculation engines directly from
-Claude Code — real Canadian and US tax math (all 13 provinces, all 50 states),
-CPP/OAS/GIS and Social Security modeling, withdrawal-order and Roth-conversion/
-RRSP-meltdown optimization, Monte Carlo, and the cinder score.
+Call cinder.fi's 111+ retirement and budgeting tools directly from
+Claude Code — stateless calculators, saved plan/budget/transaction reads,
+opt-in undoable writes, real Canadian and US tax math (all 13 provinces, all
+50 states), CPP/OAS/GIS and Social Security modeling, withdrawal-order and
+Roth-conversion/RRSP-meltdown optimization, Monte Carlo, and the cinder score.
 
 ## Install
 
@@ -19,8 +20,9 @@ export CINDERFI_MCP_KEY=<your-key>
 ```
 
 Get a key at **https://cinder.fi/mcp** — free tier (5 calls/day, no account
-needed, delivered by email) or Pro (unlimited + couples/Monte-Carlo/optimizer
-tools).
+needed, delivered by email; includes singles, couples, and saved reads) or Pro
+(500 calls/day + Monte Carlo, optimizer, backtest, scenario comparison, and
+opt-in undoable writes).
 
 ## Use
 

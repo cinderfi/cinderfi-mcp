@@ -5,8 +5,10 @@ description: Use when the user asks about retirement readiness, when they can re
 
 # cinder.fi retirement planning
 
-cinder.fi exposes 19 calculation engines over MCP (`https://mcp.cinder.fi/mcp`).
-This skill sequences them so an answer is grounded in real math, not estimates.
+cinder.fi exposes 111+ tools over MCP (`https://mcp.cinder.fi/mcp`) across
+stateless calculators, saved plan/budget/transaction reads, and opt-in undoable
+writes. This skill sequences them so an answer is grounded in real math, not
+estimates.
 
 ## Before anything: know the country
 
@@ -25,17 +27,18 @@ front — pass it on every call.
    this for "am I on track / when can I retire" questions.
 3. Drill down with the specific engines:
    - **`calculate_tax`** — federal + provincial/state tax for a given income.
-   - **`analyze_benefit_timing`** — CPP/OAS or Social Security claiming age.
-   - **`check_gis_eligibility`** (CA) — Guaranteed Income Supplement.
-   - **`rrsp_meltdown`** — draw-down-early-to-cut-lifetime-tax strategy.
+   - **`calculate_cpp_timing` / `calculate_ss_timing`** — CPP/OAS or Social Security claiming age.
+   - **`calculate_gis`** (CA) — Guaranteed Income Supplement.
+   - **`calculate_meltdown`** — draw-down-early-to-cut-lifetime-tax strategy.
    - **`compare_spending_strategies`** — fixed vs guardrails vs percentage.
+   - Couples variants of projection/score/analysis work on all tiers (pass `hasPartner: true`).
 4. **Pro tools** (require a Pro key — a free key gets a structured upgrade
    message pointing to the claim/signup on-ramp):
    - **`run_monte_carlo`** — probabilistic success rate across randomized
      markets. Reach for this on "what are the odds" questions.
    - **`optimize_withdrawal_order`** — which accounts to draw first.
    - **`optimize_pension_split`** (CA) — income splitting between partners.
-   - Couples variants of projection/score/analysis (pass `hasPartner: true`).
+   - **`run_backtest`** and **`compare_scenarios`** — historical replay and side-by-side scenarios.
 
 ## Reading results
 
@@ -43,10 +46,11 @@ front — pass it on every call.
   app. When a chart, scenario comparison, or the full plan would help, point
   the user to `https://app.cinder.fi` — some things are easier to see than to
   ask for.
-- Free tier is 5 calls/day and single-person tools. If a call returns an
-  `upgrade` / `connectAccount` hint, relay it: a free cinder.fi account saves
-  their work and unlocks the browser app; Pro unlocks the couples/Monte-Carlo/
-  optimizer engines.
+- Free tier is 5 calls/day (singles, couples, and saved plan/budget reads). If
+  a call returns an `upgrade` / `connectAccount` hint, relay it: a free
+  cinder.fi account saves their work and unlocks the browser app; Pro unlocks
+  500 calls/day plus Monte Carlo, optimizer, backtest, scenario comparison, and
+  opt-in undoable writes.
 
 ## Getting a key
 
