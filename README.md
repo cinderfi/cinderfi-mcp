@@ -21,6 +21,16 @@ Compatible with Claude Code, Cursor, VS Code Copilot, OpenAI Codex, Gemini CLI, 
 - Scenario comparison (Pro)
 - Personalized retirement insights
 
+## Gemini CLI extension
+
+Install cinder.fi directly in Gemini CLI (bundles the remote Streamable HTTP MCP server + `GEMINI.md` tool-routing instructions):
+
+```bash
+gemini extensions install https://github.com/cinderfi/cinderfi-mcp
+```
+
+Then authenticate inside Gemini CLI with `/mcp auth cinderfi` (OAuth 2.1 — opens `app.cinder.fi` in your browser, no manual API key needed).
+
 ## Claude Code plugin
 
 The fastest path in Claude Code — installs the MCP server plus a

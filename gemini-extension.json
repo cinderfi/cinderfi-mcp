@@ -1,0 +1,15 @@
+{
+  "name": "cinderfi",
+  "version": "1.0.0",
+  "description": "Tax-aware retirement planning and budgeting for Canada and the US — 111+ MCP tools covering projections, CPP/OAS/GIS and Social Security timing, RRSP meltdown, Roth conversions, Monte Carlo, and saved plan/budget reads & undoable writes.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "cinderfi": {
+      "httpUrl": "https://mcp.cinder.fi/mcp",
+      "oauth": {
+        "enabled": true
+      },
+      "timeout": 30000
+    }
+  }
+}
