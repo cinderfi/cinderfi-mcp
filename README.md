@@ -6,18 +6,30 @@ Compatible with Claude Code, Cursor, VS Code Copilot, OpenAI Codex, Gemini CLI, 
 
 ## What it does
 
-19 tools covering:
-- Retirement projections (single + couples)
+111+ tools (113 with context facts enabled) across stateless calculators, saved plan/budget/transaction reads, and opt-in undoable writes:
+- Retirement projections (singles + couples, free on all tiers)
 - CPP / OAS / Social Security timing
 - Tax calculations (all Canadian provinces + US states)
 - GIS eligibility and clawback analysis
 - RRSP meltdown / Roth conversion strategy
-- Monte Carlo simulation
-- Withdrawal order optimization
-- Historical backtesting (Shiller 1871–2024)
+- Saved plan, account, budget, recurring bill, and transaction reads (`get_my_*`, `search_transactions`)
+- Opt-in undoable plan, scenario, life-event, and budget writes (with dry-run previews and 30-day `undo_change`)
+- Monte Carlo simulation (Pro)
+- Withdrawal order and pension-split optimization (Pro)
+- Historical backtesting (market windows since 1928, Pro)
 - Purchase and windfall impact simulators
-- Scenario comparison
+- Scenario comparison (Pro)
 - Personalized retirement insights
+
+## Gemini CLI extension
+
+Install cinder.fi directly in Gemini CLI (bundles the remote Streamable HTTP MCP server + `GEMINI.md` tool-routing instructions):
+
+```bash
+gemini extensions install https://github.com/cinderfi/cinderfi-mcp
+```
+
+Then authenticate inside Gemini CLI with `/mcp auth cinderfi` (OAuth 2.1 — opens `app.cinder.fi` in your browser, no manual API key needed).
 
 ## Claude Code plugin
 
@@ -70,12 +82,13 @@ pasted key required.
 
 | | Free | Pro |
 |--|------|-----|
-| Calls/day | 5 | Unlimited |
-| Single-person tools | ✅ | ✅ |
-| Couples tools | — | ✅ |
+| Calls/day | 5 | 500 |
+| Single & couples calculators | ✅ | ✅ |
+| Saved plan, budget & transaction reads | ✅ | ✅ |
 | Monte Carlo | — | ✅ |
-| Optimizer | — | ✅ |
-| Backtest | — | ✅ |
+| Optimizer & pension splitting | — | ✅ |
+| Historical backtest | — | ✅ |
 | Scenario comparison | — | ✅ |
+| Opt-in undoable writes | — | ✅ |
 
 → [Get API key](https://cinder.fi/mcp) · [Pricing](https://cinder.fi/pricing) · [Interactive planner](https://cinder.fi)
